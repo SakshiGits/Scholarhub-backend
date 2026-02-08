@@ -1,0 +1,36 @@
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    email TEXT UNIQUE NOT NULL,
+    password TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE scholarships (
+    id SERIAL PRIMARY KEY,
+    name TEXT NOT NULL,
+    award TEXT NOT NULL,
+    eligibility TEXT NOT NULL,
+    deadline DATE NOT NULL,
+    official_link TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE saved_scholarships (
+    id SERIAL PRIMARY KEY,
+    user_id INT NOT NULL,
+    scholarship_id INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    UNIQUE(user_id, scholarship_id),
+
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (scholarship_id) REFERENCES scholarships(id) ON DELETE CASCADE
+);
+
+
+migration command if script for powershell config not written:
+migrate -path migrations -database $env:DATABASE_URL up
+To create a new migration:
+migrate create -ext sql -dir migrations -seq name
+
+now running up migration : ./scripts/migrate.ps1 up
